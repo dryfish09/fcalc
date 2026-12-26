@@ -6,22 +6,34 @@ int main() {
         int b;
         char s;
         std::cout << "+ or - or * or /? ";
-        std::cin << s;
+        std::cin >> s;
         std::cout << "type a: ";
         std::cin >> a;
         std::cout << "type b: ";
         std::cin >> b;
         if (s == '+') {
             std::cout << "Result: " << a + b << "\n";
+            continue;
         }
         else if (s == '-') {
             std::cout << "Result: " << a - b << "\n";
+            continue;
         }
         else if (s == '*') {
             std::cout << "Result: " << a * b << "\n";
+            continue;
         }
-        else if (s == '/' {
+        else if (s == '/') {
+            if (b == 0) {
+                std::cout << "Couldn't divide by zero!";
+                continue;;
+            }
             std::cout << "Result: " << a / b << "\n";
+            continue;
+        }
+        else {
+            std::cout << "invalid operator: " << s << "\n";
+            continue;
         }
         break;
     }
