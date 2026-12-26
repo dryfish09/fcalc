@@ -12,12 +12,13 @@ int main() {
         std::cin >> a;
         std::cout << "type b: ";
         std::cin >> b;
-        if (!std::cin >> a >> b >> s) {
-            if (cin.eof) {
+        if (!std::cin) {
+            if (std::cin.eof()) {
                 break;
             }
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            continue;
         }
         if (s == '+') {
             std::cout << "Result: " << a + b << "\n";
@@ -34,7 +35,7 @@ int main() {
         else if (s == '/') {
             if (b == 0) {
                 std::cout << "Couldn't divide by zero!\n";
-                continue;;
+                continue;
             }
             std::cout << "Result: " << a / b << "\n";
             continue;
