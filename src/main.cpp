@@ -5,7 +5,7 @@ int main() {
         int a;
         int b;
         char s;
-        std::cout << "+ or - or * or /? ";
+        std::cout << "type operator: (*,-,+,/): ";
         std::cin >> s;
         std::cout << "type a: ";
         std::cin >> a;
@@ -25,7 +25,7 @@ int main() {
         }
         else if (s == '/') {
             if (b == 0) {
-                std::cout << "Couldn't divide by zero!";
+                std::cout << "Couldn't divide by zero!\n";
                 continue;;
             }
             std::cout << "Result: " << a / b << "\n";
