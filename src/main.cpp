@@ -1,9 +1,10 @@
 #include <iostream>
+#include <limits>
 int main() {
     std::cout << "Welcome to my calculator :)\n";
     while (true) {
-        int a;
-        int b;
+        double a;
+        double b;
         char s;
         std::cout << "type operator: (*,-,+,/): ";
         std::cin >> s;
@@ -11,6 +12,13 @@ int main() {
         std::cin >> a;
         std::cout << "type b: ";
         std::cin >> b;
+        if (!std::cin >> a >> b >> s) {
+            if (cin.eof) {
+                break;
+            }
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        }
         if (s == '+') {
             std::cout << "Result: " << a + b << "\n";
             continue;
@@ -35,7 +43,6 @@ int main() {
             std::cout << "invalid operator: " << s << "\n";
             continue;
         }
-        break;
     }
     return 0;
 }
