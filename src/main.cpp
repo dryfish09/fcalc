@@ -8,6 +8,10 @@ int main() {
         char op;
         std::cout << "type operator: (*,-,+,/): ";
         std::cin >> op;
+	if (op != '+' || op != '-' || op != '*' || op != '/') {
+	    std::cout << "invalid operator!\n";
+	    continue;
+	}
         std::cout << "type a: ";
         std::cin >> a;
         std::cout << "type b: ";
@@ -40,10 +44,7 @@ int main() {
             std::cout << "Result: " << a / b << "\n";
             continue;
         }
-        else {
-            std::cout << "invalid operator: " << op << "\n";
-            continue;
-        }
+        
     }
     return 0;
 }
