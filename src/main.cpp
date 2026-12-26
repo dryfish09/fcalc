@@ -5,9 +5,9 @@ int main() {
     while (true) {
         double a;
         double b;
-        char s;
+        char op;
         std::cout << "type operator: (*,-,+,/): ";
-        std::cin >> s;
+        std::cin >> op;
         std::cout << "type a: ";
         std::cin >> a;
         std::cout << "type b: ";
@@ -20,19 +20,19 @@ int main() {
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             continue;
         }
-        if (s == '+') {
+        if (op == '+') {
             std::cout << "Result: " << a + b << "\n";
             continue;
         }
-        else if (s == '-') {
+        else if (op == '-') {
             std::cout << "Result: " << a - b << "\n";
             continue;
         }
-        else if (s == '*') {
+        else if (op == '*') {
             std::cout << "Result: " << a * b << "\n";
             continue;
         }
-        else if (s == '/') {
+        else if (op == '/') {
             if (b == 0) {
                 std::cout << "Couldn't divide by zero!\n";
                 continue;
@@ -41,7 +41,7 @@ int main() {
             continue;
         }
         else {
-            std::cout << "invalid operator: " << s << "\n";
+            std::cout << "invalid operator: " << op << "\n";
             continue;
         }
     }
